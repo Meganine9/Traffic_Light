@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light - Timer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+      }
+
+
+      .app {
+        text-align: center;
+      }
+
+
+      .traffic-box {
+        width: 120px;
+        background: #222;
+        padding: 20px;
+        border-radius: 16px;
+        margin: 20px auto;
+      }
+
+
+      .light {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #555;
+        margin: 15px auto;
+        opacity: 0.3;
+      }
+
+
+      .active {
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+      }
+
+
+      .red {
+        background: red;
+      }
+
+
+      .yellow {
+        background: gold;
+      }
+
+
+      .green {
+        background: limegreen;
+      }
+
+
+      button {
+        padding: 10px 16px;
+        margin: 6px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+
+      #status {
+        margin-top: 10px;
+        font-size: 18px;
+        color: #333;
+      }
+
+    </style>
+</head>
+<body>
+     <div class="app">
+      <h1>Traffic Light Changer</h1>
+
+      <div class="traffic-box">
+        <div id="redLight" class="light red"></div>
+        <div id="yellowLight" class="light yellow"></div>
+        <div id="greenLight" class="light green"></div>
+      </div>
+
+      <button onclick="startTrafficLight()">Start</button>
+      <button onclick="stopTrafficLight()">Stop</button>
+
+      <p id="status">Click Start</p>
+
+      <script>
+        let redLight = document.getElementById("redLight");
+        let yellowLight = document.getElementById("yellowLight");
+        let greenLight = document.getElementById("greenLight");
+        let statusText = document.getElementById("status");
+        let currentLight = 0; //traks whitch light is active red=0 yellow=1 green=2
+        let timer = null;
+        function showLight(lightName){
+          
+          redLight.classList.remove("active");
+          yellowLight.classList.remove("active");
+          greenLight.classList.remove("active");
+
+          if(lightName === "red"){
+            redLight.classList.add("active");
+            statusText.textContent = "STOP - Red Light";
+          }
+          else if(lightName === "yellow"){
+            yellowLight.classList.add("active");
+            
+            statusText.textContent = "YELD - Yellow Light";
+           }
+          else if(lightName === "green"){
+            greenLight.classList.add("active");
+            statusText.textContent = "GO - Green Light";
+          }
+        };
+
+        function startTrafficLight(){
+          if(timer !== null){
+            return;
+          }
+          showLight("red");
+          timer = setInterval(function(){
+          
+            currentLight++;
+            if(currentLight > 2){
+              currentLight=0
+            }
+            if(currentLight === 0){
+              showLight("red");
+            }
+            else if(currentLight === 1){
+              showLight("yellow");
+            }
+            else if(currentLight === 2){
+              showLight("green")
+            }
+          },2000)
+        };
+
+
+        function stopTrafficLight(){
+          clearInterval(timer);
+          timer = null;
+          statusText.textContent = "Traffic light stopped";
+        }
+      </script>
+    </div>
+</body>
+</html>
